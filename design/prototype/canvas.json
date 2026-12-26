@@ -1,0 +1,88 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T03:15:48Z"
+ },
+ "title": "TripLibreLab explore app prototype",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "iPhone: Day and diary",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "Revisit.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "iPhone: What if (optional)",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "SameTrip.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "iPhone: Same trip",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "Seasons.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "iPhone: Seasons",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "PadDay.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1194,
+   "h": 834,
+   "title": "iPad: Day and diary",
+   "is_interactive": true,
+   "radius": 24
+  },
+  "PadSameTrip.dc.html": {
+   "x": 1274,
+   "y": 964,
+   "w": 1194,
+   "h": 834,
+   "title": "iPad: Same trip",
+   "is_interactive": true,
+   "radius": 24
+  },
+  "PadSeasons.dc.html": {
+   "x": 2548,
+   "y": 964,
+   "w": 1194,
+   "h": 834,
+   "title": "iPad: Seasons",
+   "is_interactive": true,
+   "radius": 24
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Revisit.dc.html",
+  "SameTrip.dc.html",
+  "Seasons.dc.html",
+  "PadDay.dc.html",
+  "PadSameTrip.dc.html",
+  "PadSeasons.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

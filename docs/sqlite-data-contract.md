@@ -237,7 +237,7 @@ destination stay and also appears on the 16th if that day has trips.
 | **Measured** | ≥ 2 `raw_location_points` inside the trip window | animate point to point using real timestamps; draw the polyline (or the points) as the path | "Recorded GPS" |
 | **Recorded shape** | `route_polyline` only (no raw points, or too few) | draw the stored shape; animate along it at **uniform speed** between `departure_ts` and `arrival_ts` | "Recorded route, timing interpolated" |
 | **Schematic** | neither; only origin/destination coordinates | draw a **dashed straight line**; animate at uniform speed | "Schematic: no GPS track" |
-| **Gap** | `has_gap = 1` | the polyline includes a straight connector across the silence; draw that leg dashed (TripLibre's `RouteDisplay.splitAtGapJumps` heuristic: a leg ≥ 1 km and ≥ 8× the median leg) | "Recording gap" |
+| **Gap** | `has_gap = 1` | the polyline includes a straight connector across the silence; draw that leg dashed (TripLibre's `RouteDisplay.splitAtGapJumps` heuristic: a leg ≥ 1 km and ≥ 8× the median leg), unless raw points cover it: the polyline is simplified, so a straight stretch of a flight is one long leg too | "Recording gap" |
 | **No location** | trip ends have no coordinates at all | keep on timeline, omit from map | — |
 
 This satisfies the acceptance test "Replay never presents interpolated paths as measured GPS tracks".

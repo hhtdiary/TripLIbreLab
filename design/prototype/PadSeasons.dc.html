@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seasons, iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1194px; height: 834px; box-sizing: border-box; position: relative; overflow: hidden; background: #1c2160; color: #1a2070; font-family: 'Newsreader',Georgia,serif; font-size: 17px; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums">
+<nav aria-label="Sections" style="position: absolute; left: 1130px; top: 70px; display: flex; flex-direction: column; gap: 8px"><a href="PadDay.dc.html" style="width: 44px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #fff6b8; color: #1a2070; text-decoration: none; font-weight: 500">Day</a><a href="PadSameTrip.dc.html" style="width: 44px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #c9f3fb; color: #1a2070; text-decoration: none; font-weight: 500">Same trip</a><a href="PadSeasons.dc.html" aria-current="page" style="width: 50px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #fcfdff; color: #1a2070; text-decoration: none; font-weight: 600">Seasons</a></nav>
+<div style="position: absolute; left: 14px; top: 42px; width: 1122px; height: 770px; border-radius: 10px; background: #b8c3ee"></div>
+<section aria-label="Left page" style="position: absolute; top: 36px; width: 555px; height: 770px; box-sizing: border-box; display: flex; flex-direction: column; left: 20px; padding: 22px 48px 18px 26px; border-radius: 10px 0 0 10px; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<header style="flex: none; padding: 0 0px 4px"><h1 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 28px; line-height: 1.15">Fall semester</h1><p style="margin: 2px 0 0; color: #46508f; font-size: 16px">112 days, one line each. Mostly made-up data.</p></header><div style="flex: none; display: flex; justify-content: space-between; padding: 0 0px"><sc-for list="{{legend}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><span style="width: 13px; height: 13px; background: {{c.fill}}"></span><span style="padding: 1px 3px; background: {{c.hl}}">{{c.label}}</span></button></sc-for></div><svg width="100%" viewBox="0 0 390 502" role="img" aria-label="Where each day was spent, hour by hour" onClick="{{tap}}" style="display: block; flex: none; cursor: pointer; font-family: 'Newsreader',Georgia,serif">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="5"><text x="{{h.x}}" y="16" text-anchor="middle" font-size="14" fill="#46508f">{{h.v}}</text></sc-for>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="4"><text x="14" y="{{m.y}}" font-family="Caveat" font-weight="700" font-size="20" fill="#1a2070">{{m.v}}</text></sc-for>
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4"><path d="{{l.d}}" fill="{{l.fill}}" opacity="{{l.op}}"></path></sc-for>
+<sc-for list="{{gaps}}" as="g" hint-placeholder-count="1"><text x="211" y="{{g.y}}" text-anchor="middle" font-size="14" font-style="italic" fill="#46508f">{{g.v}}</text></sc-for>
+<sc-for list="{{noteMarks}}" as="n" hint-placeholder-count="2"><circle cx="381" cy="{{n.y}}" r="4" fill="#e0245e"></circle></sc-for>
+<rect x="46" y="{{selY}}" width="330" height="8" rx="2" fill="none" stroke="#e0245e" stroke-width="2"></rect>
+</svg>
+</section>
+<section aria-label="Right page" style="position: absolute; top: 36px; width: 555px; height: 770px; box-sizing: border-box; display: flex; flex-direction: column; left: 575px; padding: 22px 26px 18px 48px; border-radius: 0 10px 10px 0; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<div style="flex: none; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 21px; line-height: 1.25; font-size: 28px">{{dayName}}</h2><span style="display: flex"><button onClick="{{prev}}" aria-label="Previous day" style="width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button onClick="{{next}}" aria-label="Next day" style="width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></span></div>
+<p style="flex: none; margin: 0 0 4px; color: #46508f">{{dayText}}</p><svg width="100%" height="30" viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true" style="display: block; flex: none; margin: 8px 0 6px"><rect y="0.5" width="480" height="29" fill="none" stroke="#a9bdf0"></rect><sc-for list="{{bar}}" as="b" hint-placeholder-count="9"><rect x="{{b.x}}" y="0" width="{{b.w}}" height="30" fill="{{b.c}}"></rect></sc-for></svg>
+<sc-for list="{{stays}}" as="y" hint-placeholder-count="5"><div style="flex: none; min-height: 36px; border-bottom: 1px solid #a9bdf0; display: grid; grid-template-columns: 56px 22px minmax(0, 1fr) auto; align-items: center"><span style="color: #46508f">{{y.at}}</span><span style="width: 13px; height: 13px; background: {{y.c}}"></span><span style="font-weight: 600">{{y.k}}</span><span>{{y.len}}</span></div></sc-for><label for="note" style="margin-top: 14px; color: #46508f">Notes</label>
+<textarea id="note" value="{{note}}" onInput="{{setNote}}" onChange="{{setNote}}" placeholder="Add a note to this day" style="flex: 1; min-height: 90px; width: 100%; box-sizing: border-box; margin: 0; padding: 0 4px; border: 0; border-radius: 0; resize: none; background-color: #fcfdff; background-image: repeating-linear-gradient(transparent 0, transparent 32px, #a9bdf0 32px, #a9bdf0 33px); color: #1a2070; font-family: 'Caveat',cursive; font-weight: 600; font-size: 25px; line-height: 33px"></textarea>
+</section>
+<svg width="72" height="770" viewBox="0 0 72 770" aria-hidden="true" style="position: absolute; left: 539px; top: 36px; z-index: 2"><path d="M36 0V770" stroke="#8f9cd6" stroke-width="2"></path><circle cx="14" cy="70" r="6" fill="#1c2160"></circle><circle cx="58" cy="70" r="6" fill="#1c2160"></circle><path d="M14 70C18 55 54 55 58 70" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 70C18 55 54 55 58 70" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="110" r="6" fill="#1c2160"></circle><circle cx="58" cy="110" r="6" fill="#1c2160"></circle><path d="M14 110C18 95 54 95 58 110" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 110C18 95 54 95 58 110" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="365" r="6" fill="#1c2160"></circle><circle cx="58" cy="365" r="6" fill="#1c2160"></circle><path d="M14 365C18 350 54 350 58 365" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 365C18 350 54 350 58 365" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="405" r="6" fill="#1c2160"></circle><circle cx="58" cy="405" r="6" fill="#1c2160"></circle><path d="M14 405C18 390 54 390 58 405" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 405C18 390 54 390 58 405" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="660" r="6" fill="#1c2160"></circle><circle cx="58" cy="660" r="6" fill="#1c2160"></circle><path d="M14 660C18 645 54 645 58 660" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 660C18 645 54 645 58 660" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="700" r="6" fill="#1c2160"></circle><circle cx="58" cy="700" r="6" fill="#1c2160"></circle><path d="M14 700C18 685 54 685 58 700" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 700C18 685 54 685 58 700" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1194, "height": 834}}'>
+const C = { Home: '#cdd5f8', Campus: '#7c8ae6', Elsewhere: '#e08a1e', Travel: '#1a2070' };
+const D0 = new Date(2026, 7, 25), N = 112, TOP = 24, H = 4.2, L = 48, W = 326;
+let seed = 29; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const DAYS = [];
+for (let i = 0; i < N; i++) {
+  const d = new Date(D0); d.setDate(D0.getDate() + i); const wd = d.getDay(); const seg = [];
+  if (i >= 47 && i <= 52) { DAYS.push({ d, seg, none: true }); continue; }
+  if (i === 21) { DAYS.push({ d, seg: [['Home',0,8],['Travel',8,8.45],['Campus',8.45,12.17],['Travel',12.17,12.37],['Elsewhere',12.37,13.08],['Travel',13.08,13.3],['Campus',13.3,18],['Travel',18,18.58],['Elsewhere',18.58,19],['Travel',19,19.33],['Home',19.33,23.67],['Travel',23.67,24]] }); continue; }
+  const away = i >= 91 && i <= 95; let t = 0; const add = (k, to) => { to = Math.min(24, to); if (to > t) { seg.push([k, t, to]); t = to; } };
+  if (away) add('Elsewhere', i === 95 ? 15 : 24);
+  if (away && i === 95) { add('Travel', 18.5); add('Home', 24); }
+  else if (!away && wd > 0 && wd < 6 && !(wd === 5 && i > 55)) {
+    add('Home', 7.6 + rnd() * 1.8); add('Travel', t + 0.45); add('Campus', 12.1); add('Travel', 12.3); add('Elsewhere', 13); add('Travel', 13.2); add('Campus', 16.8 + rnd() * 2); add('Travel', t + 0.5);
+    if (rnd() < 0.4) { add('Elsewhere', t + 0.5 + rnd() * 2); add('Travel', t + 0.35); }
+    add('Home', 24);
+  } else if (!away) {
+    add('Home', 10 + rnd() * 3); if (rnd() < 0.8) { add('Travel', t + 0.5); add('Elsewhere', t + 1.5 + rnd() * 4); add('Travel', t + 0.5); }
+    if (rnd() < 0.35 && t < 19) { add('Home', 19.5); add('Travel', 20); add('Elsewhere', 23); add('Travel', 23.5); } add('Home', 24);
+  }
+  DAYS.push({ d, seg });
+}
+const Y = (i) => TOP + i * H, X = (h) => L + h / 24 * W;
+const PATHS = Object.keys(C).map((k) => ({ k, d: DAYS.map((x, i) => x.seg.filter((q) => q[0] === k).map((q) => 'M' + X(q[1]).toFixed(1) + ' ' + Y(i).toFixed(2) + 'h' + ((q[2]-q[1]) / 24 * W).toFixed(1) + 'v3.7h-' + ((q[2]-q[1]) / 24 * W).toFixed(1) + 'z').join('')).join('') }));
+class Component extends DCLogic {
+  state = { i: 21, only: null, notes: { 21: 'Rode in, taxi out', 55: 'Fridays at home from here on' } };
+  renderVals() {
+    const s = this.state, day = DAYS[s.i];
+    const sum = (k) => day.seg.filter((q) => q[0] === k).reduce((a, q) => a + q[2] - q[1], 0);
+    const go = (i) => this.setState({ i: Math.max(0, Math.min(N - 1, i)) });
+    const trips = day.seg.filter((q) => q[0] === 'Travel').length;
+    return {
+      hours: [0, 6, 12, 18, 24].map((h) => ({ x: X(h), v: h })),
+      months: DAYS.map((x, i) => ({ x, i })).filter((q) => q.x.d.getDate() === 1).map((q) => ({ y: Y(q.i) + 13, v: q.x.d.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3) })),
+      layers: PATHS.map((p) => ({ d: p.d, fill: C[p.k], op: !s.only || s.only === p.k ? 1 : 0.12 })),
+      gaps: [{ y: Y(50) + 5, v: 'No record, not \u201cno travel\u201d' }],
+      legend: Object.keys(C).map((k) => ({ label: k, fill: C[k], on: s.only === k, hl: s.only === k ? '#fff06a' : 'transparent', pick: () => this.setState({ only: s.only === k ? null : k }) })),
+      noteMarks: Object.keys(s.notes).filter((k) => s.notes[k]).map((k) => ({ y: Y(Number(k)) + 1.5 })),
+      bar: day.seg.map((q) => ({ x: q[1] * 20, w: (q[2] - q[1]) * 20, c: C[q[0]] })),
+      stays: day.seg.filter((q) => q[0] !== 'Travel').map((q) => { const f = (h) => { const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }; const m = Math.round((q[2] - q[1]) * 60); return { at: f(q[1]), k: q[0], c: C[q[0]], len: Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') }; }),
+      selY: Y(s.i) - 2, tap: (e) => { const b = e.currentTarget.getBoundingClientRect(); go(Math.floor(((e.clientY - b.top) * 502 / b.height - TOP) / H)); },
+      prev: () => go(s.i - 1), next: () => go(s.i + 1),
+      dayName: day.d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
+      dayText: day.none ? 'Nothing was recorded on this day.' : trips + (trips === 1 ? ' trip' : ' trips') + ', ' + sum('Travel').toFixed(1) + ' h travelling, ' + sum('Home').toFixed(1) + ' h at home',
+      note: s.notes[s.i] || '', setNote: (e) => this.setState({ notes: { ...s.notes, [s.i]: e.target.value } }),
+    };
+  }
+}
+</script>
+</body>
+</html>

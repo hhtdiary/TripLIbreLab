@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day and diary, iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1194px; height: 834px; box-sizing: border-box; position: relative; overflow: hidden; background: #1c2160; color: #1a2070; font-family: 'Newsreader',Georgia,serif; font-size: 17px; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums">
+<nav aria-label="Sections" style="position: absolute; left: 1130px; top: 70px; display: flex; flex-direction: column; gap: 8px"><a href="PadDay.dc.html" aria-current="page" style="width: 50px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #fcfdff; color: #1a2070; text-decoration: none; font-weight: 600">Day</a><a href="PadSameTrip.dc.html" style="width: 44px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #c9f3fb; color: #1a2070; text-decoration: none; font-weight: 500">Same trip</a><a href="PadSeasons.dc.html" style="width: 44px; height: 124px; display: grid; place-items: center; writing-mode: vertical-rl; border-radius: 0 10px 10px 0; background: #ffd6e6; color: #1a2070; text-decoration: none; font-weight: 500">Seasons</a></nav>
+<div style="position: absolute; left: 14px; top: 42px; width: 1122px; height: 770px; border-radius: 10px; background: #b8c3ee"></div>
+<section aria-label="Left page" style="position: absolute; top: 36px; width: 555px; height: 770px; box-sizing: border-box; display: flex; flex-direction: column; left: 20px; padding: 22px 48px 18px 26px; border-radius: 10px 0 0 10px; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<div style="flex: none; height: 434px; box-sizing: border-box; border-bottom: 2px solid #1a2070; display: flex; flex-direction: column; justify-content: space-between"><header style="flex: none; padding: 0 0px 4px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h1 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 28px; line-height: 1.15">Tuesday 15 Sept</h1><p style="margin: 2px 0 0; color: #46508f; font-size: 16px">6 trips from travel-sample.sqlite</p></div>
+<button onClick="{{toggleZoom}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap">{{zoomLabel}}</button>
+</header><svg width="100%" viewBox="0 0 390 214" role="img" aria-label="{{mapAlt}}" style="display: block; flex: none">
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="6"><path d="{{p.d}}" fill="none" stroke="{{p.stroke}}" stroke-width="{{p.w}}" stroke-dasharray="{{p.dash}}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="4"><g><circle cx="{{p.x}}" cy="{{p.y}}" r="5" fill="#fcfdff" stroke="#1a2070" stroke-width="2.5"></circle><text x="{{p.tx}}" y="{{p.ty}}" text-anchor="{{p.anchor}}" font-family="Caveat" font-size="21" font-weight="700" fill="#1a2070" stroke="#fcfdff" stroke-width="4" paint-order="stroke">{{p.name}}</text></g></sc-for>
+<circle cx="{{dot.x}}" cy="{{dot.y}}" r="9" fill="#e0245e" stroke="#fcfdff" stroke-width="3"></circle>
+</svg><div><p style="flex: none; margin: 0; padding: 0 0px 2px; font-size: 14px; font-style: italic; color: #46508f">{{fidelity}}</p><div style="flex: none; padding: 4px 0px 8px; display: flex; align-items: center; gap: 14px">
+<button onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="flex: none; width: 50px; height: 50px; border: 2.5px solid #1a2070; border-radius: 48% 52% 50% 50%; background: #fcfdff; color: #1a2070; cursor: pointer; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{nowText}}</strong><strong style="font-weight: 600">{{clock}}</strong></div>
+<svg width="100%" height="8" viewBox="0 0 284 8" preserveAspectRatio="none" aria-hidden="true" style="display: block; margin-top: 4px"><rect y="3" width="284" height="1.5" fill="#8f9cd6"></rect><sc-for list="{{ticks}}" as="k" hint-placeholder-count="6"><rect x="{{k.x}}" y="0" width="{{k.w}}" height="8" fill="#2a35c8"></rect></sc-for></svg>
+<input type="range" min="460" max="1460" value="{{t}}" onInput="{{scrub}}" onChange="{{scrub}}" aria-label="Time of day" style="display: block; width: 100%; height: 24px; margin: 0; accent-color: #e0245e">
+</div></div></div></div><div style="flex: none">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="height: 48px; box-sizing: border-box; border-bottom: 1px solid #a9bdf0; background: {{r.bg}}; display: flex; align-items: center"><button onClick="{{r.pick}}" aria-pressed="{{r.open}}" style="flex: 1; min-width: 0; height: 47px; padding: 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; text-align: left; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center"><span style="color: #46508f">{{r.time}}</span><span style="padding-left: 10px; border-left: 1.5px solid #e88aa6; line-height: 1.25"><span style="display: block; font-weight: 600">{{r.a}} to {{r.b}}</span><span style="display: block; font-size: 15px; color: #46508f">{{r.mode}}, {{r.mins}} min</span></span></button><sc-if value="{{r.showWhat}}" hint-placeholder-val="{{ false }}"><span style="flex: none; max-width: 190px"><button onClick="{{r.revisit}}" aria-label="{{r.whatLabel}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; cursor: pointer; font-family: 'Caveat',cursive; font-weight: 700; font-size: 21px; line-height: 1; color: #a3123f; text-align: right; text-decoration: {{r.deco}}; text-underline-offset: 3px">{{r.what}}</button></span></sc-if></div></sc-for></div>
+</section>
+<section aria-label="Right page" style="position: absolute; top: 36px; width: 555px; height: 770px; box-sizing: border-box; display: flex; flex-direction: column; left: 575px; padding: 22px 26px 18px 48px; border-radius: 0 10px 10px 0; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<sc-if value="{{showDay}}" hint-placeholder-val="{{ true }}"><div style="flex: none; height: 434px; box-sizing: border-box; border-bottom: 2px solid #1a2070; display: flex; flex-direction: column; justify-content: space-between"><div><input type="text" value="{{title}}" onInput="{{setTitle}}" onChange="{{setTitle}}" aria-label="Name for this day" placeholder="Name this day" style="display: block; width: 100%; box-sizing: border-box; height: 46px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #1a2070; font-family: 'Caveat',cursive; font-weight: 700; font-size: 34px">
+<textarea value="{{text}}" onInput="{{setText}}" onChange="{{setText}}" aria-label="Diary for this day" placeholder="What do you want to remember?" style="display: block; height: 165px; width: 100%; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 0; resize: none; background-color: transparent; background-image: repeating-linear-gradient(transparent 0, transparent 32px, #8fa6e6 32px, #8fa6e6 33px); color: #1a2070; font-family: 'Caveat',cursive; font-weight: 600; font-size: 25px; line-height: 33px"></textarea></div><div><div style="display: flex; gap: 14px; overflow-x: auto; padding: 12px 4px 10px">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="2"><div style="flex: none; position: relative; width: 138px; transform: rotate({{p.rot}})">
+<button onClick="{{p.pick}}" aria-label="{{p.alt}}" style="display: block; width: 138px; padding: 6px 6px 2px; border: 1px solid #b9c2ee; background: #ffffff; color: #1a2070; box-shadow: 0 2px 5px rgba(26,32,112,.22); cursor: pointer; text-align: left">
+<sc-if value="{{p.isRiver}}" hint-placeholder-val="{{ true }}"><svg width="124" height="92" viewBox="0 0 124 92" aria-hidden="true" style="display: block"><rect width="124" height="92" fill="#bfe3f2"></rect><circle cx="96" cy="20" r="9" fill="#fff3c4"></circle><path d="M0 44V30h12V18h14v14h10V12h12v24h16V26h14v12h18V30h28v14z" fill="#7f8fc4"></path><rect y="44" width="124" height="22" fill="#4f9bb8"></rect><path d="M6 52h22M44 58h30M86 51h24" stroke="#d6f0f7" stroke-width="1.5"></path><path d="M0 66h124v26H0z" fill="#6f9a5d"></path><path d="M0 92L62 66h14L58 92z" fill="#e3d9c3"></path><g fill="none" stroke="#1a2070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="79" r="8"></circle><circle cx="98" cy="79" r="8"></circle><path d="M72 79l8-13h12l6 13M80 66l6 13h-14M86 79l6-13M78 62h5M92 66l-2-6h5"></path></g></svg></sc-if>
+<sc-if value="{{p.isLunch}}" hint-placeholder-val="{{ false }}"><svg width="124" height="92" viewBox="0 0 124 92" aria-hidden="true" style="display: block"><rect width="124" height="92" fill="#b9804f"></rect><path d="M0 22h124M0 50h124M0 76h124" stroke="#a06c3f" stroke-width="2"></path><circle cx="58" cy="48" r="35" fill="#f7f4ec"></circle><circle cx="58" cy="48" r="27" fill="#e9e3d3"></circle><g fill="#8a5a24"><circle cx="48" cy="38" r="8"></circle><circle cx="64" cy="35" r="8"></circle><circle cx="57" cy="49" r="8"></circle></g><path d="M36 54c8 14 22 18 34 12c-8-8-20-12-34-12z" fill="#7da453"></path><circle cx="75" cy="51" r="7" fill="#d5503c"></circle><circle cx="109" cy="22" r="11" fill="#dcebf3"></circle><path d="M107 48v34M103 48v10h8V48" stroke="#dfe3ea" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{p.src}}" hint-placeholder-val="{{ false }}"><img src="{{p.src}}" alt="" style="display: block; width: 124px; height: 92px; object-fit: cover"></sc-if>
+<span style="display: block; padding: 2px 2px 0; font-family: 'Caveat',cursive; font-weight: 600; font-size: 19px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.where}}</span></button>
+<span aria-hidden="true" style="position: absolute; left: 44px; top: -9px; width: 50px; height: 17px; background: rgba(255,232,120,.82)"></span>
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{p.remove}}" aria-label="Remove this photo" style="position: absolute; right: -4px; top: -4px; width: 44px; height: 44px; padding: 8px; border: 0; background: transparent; cursor: pointer"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#a3123f"></circle><path d="M9.5 9.5l9 9M18.5 9.5l-9 9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"></path></svg></button></sc-if>
+</div></sc-for>
+<label style="flex: none; position: relative; width: 118px; height: 126px; box-sizing: border-box; border: 1.5px dashed #46508f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center; font-size: 15px; line-height: 1.2; cursor: pointer"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1a2070" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5l2-3h6l2 3h5v13H3z"></path><circle cx="13" cy="14" r="4"></circle></svg><span>Add photo at {{here}}</span><input type="file" accept="image/*" onChange="{{addPhoto}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+</div><p style="margin: 0; font-size: 14px; font-style: italic; color: #46508f">Sample entry. Your words stay in Lab, not in the TripLibre file.</p></div></div><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="height: 48px; box-sizing: border-box; border-bottom: 1px solid #a9bdf0; background: {{r.bg}}; display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 104px; line-height: 1.25"><span style="display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.b}}</span><span style="display: block; font-size: 15px; color: #46508f">{{r.stay}}</span></span><input type="text" value="{{r.note}}" onInput="{{r.setNote}}" onChange="{{r.setNote}}" onFocus="{{r.focus}}" aria-label="{{r.noteLabel}}" placeholder="{{r.hint}}" style="flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #1a2070; font-family: 'Caveat',cursive; font-weight: 600; font-size: 23px"></div></sc-for></sc-if>
+<sc-if value="{{showRevisit}}" hint-placeholder-val="{{ false }}"><dc-import name="Revisit" spread="{{ true }}" trip="{{trip}}" saved="{{saved}}" on-close="{{close}}" on-live="{{live}}" hint-size="100%,730px"></dc-import></sc-if>
+</section>
+<svg width="72" height="770" viewBox="0 0 72 770" aria-hidden="true" style="position: absolute; left: 539px; top: 36px; z-index: 2"><path d="M36 0V770" stroke="#8f9cd6" stroke-width="2"></path><circle cx="14" cy="70" r="6" fill="#1c2160"></circle><circle cx="58" cy="70" r="6" fill="#1c2160"></circle><path d="M14 70C18 55 54 55 58 70" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 70C18 55 54 55 58 70" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="110" r="6" fill="#1c2160"></circle><circle cx="58" cy="110" r="6" fill="#1c2160"></circle><path d="M14 110C18 95 54 95 58 110" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 110C18 95 54 95 58 110" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="365" r="6" fill="#1c2160"></circle><circle cx="58" cy="365" r="6" fill="#1c2160"></circle><path d="M14 365C18 350 54 350 58 365" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 365C18 350 54 350 58 365" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="405" r="6" fill="#1c2160"></circle><circle cx="58" cy="405" r="6" fill="#1c2160"></circle><path d="M14 405C18 390 54 390 58 405" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 405C18 390 54 390 58 405" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="660" r="6" fill="#1c2160"></circle><circle cx="58" cy="660" r="6" fill="#1c2160"></circle><path d="M14 660C18 645 54 645 58 660" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 660C18 645 54 645 58 660" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path><circle cx="14" cy="700" r="6" fill="#1c2160"></circle><circle cx="58" cy="700" r="6" fill="#1c2160"></circle><path d="M14 700C18 685 54 685 58 700" fill="none" stroke="#7d88c9" stroke-width="7" stroke-linecap="round"></path><path d="M14 700C18 685 54 685 58 700" fill="none" stroke="#dfe4ff" stroke-width="3.5" stroke-linecap="round"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1194, "height": 834}}'>
+const TRIPS = [{"id":0,"start":480,"end":507,"m":2389,"mode":"Bike","a":"Home","b":"Penn","raw":true,"pts":[[0,0],[-299,-11],[-597,-20],[-896,-24],[-1194,-22],[-1493,-13],[-1791,2],[-2090,22],[-2388,44]]},{"id":1,"start":730,"end":742,"m":701,"mode":"Walk","a":"Penn","b":"Lunch spot","raw":true,"pts":[[-2388,44],[-2499,-11],[-2610,-61],[-2721,-100],[-2832,-128],[-2943,-145],[-3054,-156]]},{"id":2,"start":785,"end":798,"m":701,"mode":"Walk","a":"Lunch spot","b":"Penn","raw":false,"pts":[[-3054,-156],[-2943,-100],[-2832,-50],[-2721,-11],[-2610,17],[-2499,33],[-2388,44]]},{"id":3,"start":1080,"end":1115,"m":2088,"mode":"Walk, subway, walk","a":"Penn","b":"Grocery","raw":true,"pts":[[-2388,44],[-2191,160],[-1993,269],[-1795,365],[-1597,443],[-1399,500],[-1201,536],[-1003,552],[-805,549],[-607,534],[-409,512]]},{"id":4,"start":1140,"end":1160,"m":655,"mode":"Car","a":"Grocery","b":"Home","raw":false,"schematic":true,"pts":[[-409,512],[0,0]]},{"id":5,"start":1420,"end":1455,"m":4682,"mode":"Taxi","a":"Home","b":"Friend's place","raw":true,"gap":true,"pts":[[0,0],[161,-357],[322,-685],[537,-1071],[1612,-3150],[1773,-3489],[1935,-3797],[2150,-4159]]}];
+const PLACES = [['Home',0,0],['Penn',-2388,44],['Lunch spot',-3054,-156],['Grocery',-409,512],["Friend's place",2150,-4159]];
+const hm = (m) => { m = Math.round(m) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+class Component extends DCLogic {
+  state = { t: 1080, playing: false, whole: false, open: 3, revisit: null, answers: {}, title: 'Rode in, taxi out', text: 'Warm enough to bike to Penn. The subway to the grocery took as long as walking would have.', notes: { 1: 'Good falafel. Go back.', 5: 'Talked until two.' }, ph: null,
+    photos: [{ id: 1, stop: 0, kind: 'river' }, { id: 2, stop: 1, kind: 'lunch' }] };
+  at(id, more) { this.stop(); this.setState({ open: id, t: TRIPS[id].end, playing: false, ...(more || {}) }); }
+  componentDidMount() { this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  stop() { clearInterval(this.timer); this.timer = null; }
+  step() {
+    const t = this.state.t;
+    if (t >= 1455) { this.stop(); this.setState({ playing: false }); return; }
+    const on = TRIPS.find((x) => t >= x.start && t < x.end);
+    const next = TRIPS.find((x) => x.start > t);
+    let n;
+    if (this.mq && this.mq.matches) n = on ? on.end : next.start;
+    else n = on ? Math.min(on.end, t + 0.4) : Math.min(next ? next.start : 1455, t + 8);
+    const cur = TRIPS.find((x) => n >= x.start && n < x.end);
+    this.setState({ t: n, open: cur ? cur.id : this.state.open });
+  }
+  toggle() {
+    if (this.state.playing) { this.stop(); this.setState({ playing: false }); return; }
+    this.setState({ playing: true, t: this.state.t >= 1455 ? 470 : this.state.t });
+    this.stop();
+    this.timer = setInterval(() => this.step(), this.mq && this.mq.matches ? 1500 : 45);
+  }
+  renderVals() {
+    const s = this.state, t = s.t;
+    const cur = TRIPS.find((x) => t >= x.start && t < x.end);
+    const last = TRIPS.filter((x) => x.end <= t).pop();
+    const focus = cur || TRIPS[s.open] || TRIPS[0];
+    const box = (s.whole ? TRIPS.flatMap((x) => x.pts) : focus.pts);
+    const xs = box.map((p) => p[0]), ys = box.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const k = Math.min(270 / Math.max(x1 - x0, 300), 114 / Math.max(y1 - y0, 300));
+    const X = (x) => 195 + (x - (x0 + x1) / 2) * k, Y = (y) => 107 + (y - (y0 + y1) / 2) * k;
+    const paths = [];
+    const ordered = TRIPS.filter((x) => x.id !== focus.id).concat([focus]);
+    ordered.forEach((tr) => {
+      const on = tr.id === focus.id;
+      const st = { stroke: on ? '#2a35c8' : '#aeb8ea', w: on ? 5 : 3 };
+      let run = [tr.pts[0]];
+      const flush = (dash) => { if (run.length > 1) paths.push({ ...st, d: 'M' + run.map((p) => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L'), dash }); };
+      for (let i = 1; i < tr.pts.length; i++) {
+        const a = tr.pts[i-1], b = tr.pts[i];
+        if (tr.gap && Math.hypot(b[0]-a[0], b[1]-a[1]) > 1000) { flush('none'); run = [a, b]; flush('2 10'); run = [b]; } else run.push(b);
+      }
+      flush(tr.schematic ? '2 10' : 'none');
+    });
+    let pos;
+    if (cur) {
+      const f = (t - cur.start) / (cur.end - cur.start);
+      const seg = cur.pts.slice(1).map((p, i) => Math.hypot(p[0]-cur.pts[i][0], p[1]-cur.pts[i][1]));
+      let left = f * seg.reduce((a, b) => a + b, 0), i = 0;
+      while (i < seg.length - 1 && left > seg[i]) { left -= seg[i]; i++; }
+      const a = cur.pts[i], b = cur.pts[i+1], g = left / seg[i];
+      pos = [a[0] + (b[0]-a[0]) * g, a[1] + (b[1]-a[1]) * g];
+    } else pos = last ? last.pts[last.pts.length-1] : [0, 0];
+    const pins = PLACES.map(([name, x, y]) => ({ name, x: X(x), y: Y(y) })).filter((p) => p.x > 4 && p.x < 376 && p.y > 4 && p.y < 208)
+      .filter((p) => !s.whole || p.name !== 'Lunch spot')
+      .map((p) => ({ ...p, tx: Math.max(10, Math.min(380, p.x)), ty: p.name === 'Grocery' || p.y < 40 ? p.y + 27 : p.y - 14, anchor: p.x < 60 ? 'start' : p.x > 330 ? 'end' : 'middle' }));
+    const fid = focus.schematic ? 'Schematic: no GPS track' : focus.gap ? 'Recorded GPS, dotted where it went silent' : focus.raw ? 'Recorded GPS' : 'Recorded route, timing interpolated';
+    const label = cur ? cur.a + ' to ' + cur.b : 'At ' + (last ? last.b : 'Home');
+    const tr = s.revisit == null ? null : TRIPS[s.revisit];
+    return {
+      t, paths, pins, dot: { x: X(pos[0]), y: Y(pos[1]) }, clock: hm(t), nowText: label, fidelity: fid,
+      mapAlt: 'Route sketch. ' + label + ' at ' + hm(t),
+      ticks: TRIPS.map((x) => ({ x: (x.start - 460) / 1000 * 284, w: Math.max(4, (x.end - x.start) / 1000 * 284) })),
+      playLabel: s.playing ? 'Pause' : 'Play the day',
+      playIcon: s.playing ? 'M5 3h4v16H5zM13 3h4v16h-4z' : 'M6 2.5v17l14-8.5z',
+      togglePlay: () => this.toggle(),
+      scrub: (e) => { const v = Number(e.target.value); const c = TRIPS.find((x) => v >= x.start && v < x.end); this.setState({ t: v, open: c ? c.id : s.open }); },
+      toggleZoom: () => this.setState({ whole: !s.whole }), zoomLabel: s.whole ? 'This trip' : 'Whole day',
+      rows: TRIPS.map((x) => { const a = s.answers[x.id], on = s.open === x.id, nx = TRIPS[x.id + 1], m = nx ? nx.start - x.end : 0; return {
+        bg: on ? '#fff59a' : 'transparent', stay: nx ? (m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min') : 'from ' + hm(x.end),
+        note: s.notes[x.id] || '', setNote: (e) => this.setState({ notes: { ...this.state.notes, [x.id]: e.target.value } }), noteLabel: 'Note about ' + x.b + ', ' + hm(x.end), hint: on ? 'Write about ' + x.b : '',
+        focus: () => { if (s.open !== x.id || s.playing) this.at(x.id); },
+        showWhat: on || !!(a && a.summary), what: a && a.summary ? 'I would ' + a.summary : 'What if?', deco: a && a.summary ? 'none' : 'underline', whatLabel: 'What if: ' + x.a + ' to ' + x.b, time: hm(x.start), a: x.a, b: x.b, mode: x.mode, mins: x.end - x.start, open: s.open === x.id, 
+        pick: () => { this.stop(); this.setState({ open: x.id, t: x.start, playing: false, ph: null, revisit: s.revisit == null ? null : x.id }); },
+        revisit: () => { this.stop(); this.setState({ revisit: x.id, playing: false }); } }; }),
+      title: s.title, setTitle: (e) => this.setState({ title: e.target.value }), text: s.text, setText: (e) => this.setState({ text: e.target.value }),
+      here: focus.b,
+      photos: s.photos.map((p, i) => ({ isRiver: p.kind === 'river', isLunch: p.kind === 'lunch', src: p.src || '', where: p.kind === 'river' ? 'On the way in' : TRIPS[p.stop].b, alt: 'Photo, ' + TRIPS[p.stop].b, rot: ['-1.6deg', '1.2deg', '-0.8deg'][i % 3], on: s.ph === p.id,
+        pick: () => this.at(p.stop, { ph: s.ph === p.id ? null : p.id }), remove: () => this.setState({ photos: this.state.photos.filter((q) => q.id !== p.id), ph: null }) })),
+      addPhoto: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const stop = focus.id, r = new FileReader(); r.onload = () => this.setState({ photos: this.state.photos.concat([{ id: Date.now(), stop, src: r.result }]) }); r.readAsDataURL(f); e.target.value = ''; },
+      showDay: !tr, showRevisit: !!tr, trip: tr, saved: tr ? s.answers[tr.id] : null,
+      close: () => this.setState({ revisit: null }),
+      live: (id, a) => this.setState({ answers: { ...this.state.answers, [id]: a } }),
+    };
+  }
+}
+</script>
+</body>
+</html>

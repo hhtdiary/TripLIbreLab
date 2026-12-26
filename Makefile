@@ -1,8 +1,8 @@
 # One-command workflows. Run `make help`.
 # Needs: python3 (3.10+), node 22 + npm for the docs linters, ruff (pipx run ruff / pip install ruff).
-# The iOS app does not exist yet; its targets will be added here when it does (see docs/docs/developer.html).
+# The app targets need a Mac with Xcode, xcodegen and swiftlint (brew install xcodegen swiftlint).
 
-.PHONY: help fixtures fixtures-check test contract-check lint a11y ci clean
+.PHONY: help fixtures fixtures-check test contract-check lint a11y ci project swift-lint core-test app-build app-ci clean
 
 help:            ## list targets
 	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -32,7 +32,22 @@ a11y: node_modules/.package-lock.json   ## axe-core WCAG 2.1 AA check of every d
 	npx playwright install chromium
 	npm run a11y
 
-ci: lint a11y fixtures-check test contract-check   ## everything GitHub Actions runs
+ci: lint a11y fixtures-check test contract-check   ## the docs and data-contract checks GitHub Actions runs
+
+project:         ## regenerate TripLibreLab.xcodeproj from project.yml (commit the result)
+	xcodegen generate
+
+swift-lint:      ## SwiftLint on the app and LabCore (see .swiftlint.yml)
+	swiftlint lint --strict --quiet
+
+core-test:       ## LabCore tests on the Mac: import, diary database, relinking, photo matching
+	swift test --package-path Packages/LabCore
+
+app-build:       ## build the app for the simulator, without signing
+	xcodebuild -project TripLibreLab.xcodeproj -scheme TripLibreLab -destination 'generic/platform=iOS Simulator' \
+	  -derivedDataPath .build/xcode CODE_SIGNING_ALLOWED=NO build -quiet
+
+app-ci: swift-lint core-test app-build   ## the app checks GitHub Actions runs
 
 clean:
 	rm -rf .build

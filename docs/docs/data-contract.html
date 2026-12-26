@@ -159,7 +159,7 @@ ORDER BY ts;</code></pre>
   <tr><td><b>Measured</b></td><td>Two or more raw points inside the trip window</td><td>Marker moves point to point on the real timestamps; the stored shape is the path.</td></tr>
   <tr><td><b>Recorded shape</b></td><td>Polyline, but no usable raw points</td><td>The stored shape is drawn; the marker moves along it at uniform speed between departure and arrival. Labelled "timing interpolated".</td></tr>
   <tr><td><b>Schematic</b></td><td>Only origin and destination coordinates</td><td>A dashed straight line; uniform speed. Labelled "no GPS track".</td></tr>
-  <tr><td><b>Gap</b></td><td><code>has_gap = 1</code></td><td>The long straight connector inside the polyline (a leg of 1 km or more and at least 8 times the trip's median leg, TripLibre's own display heuristic) is drawn dashed and labelled "recording gap".</td></tr>
+  <tr><td><b>Gap</b></td><td><code>has_gap = 1</code></td><td>The long straight connector inside the polyline (a leg of 1 km or more and at least 8 times the trip's median leg, TripLibre's own display heuristic), unless raw points cover it, is drawn dashed and labelled "recording gap".</td></tr>
   <tr><td><b>No location</b></td><td>No coordinates at either end</td><td>Kept on the timeline, left off the map.</td></tr>
 </table></div>
 

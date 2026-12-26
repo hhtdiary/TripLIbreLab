@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Same trip, iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #1c2160; color: #1a2070; font-family: 'Newsreader',Georgia,serif; font-size: 17px; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums">
+<nav aria-label="Sections" style="position: absolute; left: 20px; right: 20px; top: 770px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><a href="Main.dc.html" style="height: 44px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #fff6b8; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 500">Day</a><a href="SameTrip.dc.html" aria-current="page" style="height: 50px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #fcfdff; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 600">Same trip</a><a href="Seasons.dc.html" style="height: 44px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #ffd6e6; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 500">Seasons</a></nav>
+<div style="position: absolute; left: 8px; top: 52px; width: 374px; height: 718px; box-sizing: border-box; padding-top: 24px; display: flex; flex-direction: column; border-radius: 6px 6px 10px 10px; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<header style="flex: none; padding: 0 16px 6px"><h1 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 28px; line-height: 1.15">Home to Penn, {{n}} times</h1><p style="margin: 2px 0 0; color: #46508f; font-size: 16px">What your own past trips say. Made-up data.</p></header><div style="flex: none; display: flex; gap: 18px; padding: 0 16px"><sc-for list="{{legend}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 2px; display: flex; align-items: center; gap: 7px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; color: {{c.fg}}; text-decoration: {{c.td}}"><svg width="16" height="16" viewBox="-7 -7 14 14" aria-hidden="true"><path d="{{c.shape}}" fill="{{c.fill}}"></path></svg>{{c.label}}</button></sc-for></div><svg width="100%" viewBox="0 0 390 252" role="img" aria-label="Minutes door to door by departure time, one mark per trip" onClick="{{tapPlot}}" style="display: block; flex: none; cursor: pointer; font-family: 'Newsreader',Georgia,serif">
+<text x="17" y="14" font-size="15" fill="#46508f">Minutes door to door</text>
+<rect x="{{band.x}}" y="24" width="{{band.w}}" height="194" fill="#fff06a" opacity="0.65"></rect>
+<sc-for list="{{ys}}" as="y" hint-placeholder-count="5"><g><line x1="44" x2="374" y1="{{y.y}}" y2="{{y.y}}" stroke="{{y.c}}"></line><text x="37" y="{{y.ty}}" text-anchor="end" font-size="14" fill="#46508f">{{y.v}}</text></g></sc-for>
+<sc-for list="{{xs}}" as="x" hint-placeholder-count="6"><text x="{{x.x}}" y="238" text-anchor="middle" font-size="14" fill="#46508f">{{x.v}}</text></sc-for>
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="42"><path d="{{m.d}}" transform="{{m.tr}}" fill="{{m.fill}}" stroke="{{m.st}}" stroke-width="2" opacity="{{m.op}}"></path></sc-for>
+</svg>
+<p aria-live="polite" style="flex: none; margin: 0; padding: 0 16px; font-family: 'Caveat',cursive; font-weight: 600; font-size: 21px; min-height: 28px">{{picked}}</p><div style="flex: 1; min-height: 0; overflow-y: auto; margin-top: 4px; padding: 10px 16px 12px; border-top: 2px solid #1a2070"><label for="leave" style="display: flex; justify-content: space-between; align-items: baseline"><span style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 21px; line-height: 1.25; font-size: 21px">If I left at {{leave}}</span><span style="font-size: 15px; color: #46508f">within 15 min</span></label>
+<input id="leave" type="range" min="435" max="615" step="5" value="{{at}}" onInput="{{setAt}}" onChange="{{setAt}}" style="display: block; width: 100%; height: 40px; margin: 0; accent-color: #2a35c8"><sc-for list="{{est}}" as="e" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 40px; border-bottom: 1px solid #a9bdf0"><span style="display: flex; align-items: center; gap: 7px; font-weight: 600"><svg width="16" height="16" viewBox="-7 -7 14 14" aria-hidden="true"><path d="{{e.shape}}" fill="{{e.fill}}"></path></svg>{{e.label}}</span><span style="font-size: 15px; color: #46508f">{{e.note}}</span><strong style="font-weight: 600">{{e.val}}</strong></div></sc-for><p style="margin: 8px 0 0; font-size: 14px; font-style: italic; color: #46508f">Days you biked may differ from days you didn't, so this isn't proof that switching saves time.</p></div>
+</div>
+<svg width="374" height="34" viewBox="0 0 374 34" aria-hidden="true" style="position: absolute; left: 8px; top: 36px; z-index: 2"><circle cx="19" cy="25" r="4.5" fill="#1c2160"></circle><path d="M19 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="43" cy="25" r="4.5" fill="#1c2160"></circle><path d="M43 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="67" cy="25" r="4.5" fill="#1c2160"></circle><path d="M67 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="91" cy="25" r="4.5" fill="#1c2160"></circle><path d="M91 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="115" cy="25" r="4.5" fill="#1c2160"></circle><path d="M115 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="139" cy="25" r="4.5" fill="#1c2160"></circle><path d="M139 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="163" cy="25" r="4.5" fill="#1c2160"></circle><path d="M163 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="187" cy="25" r="4.5" fill="#1c2160"></circle><path d="M187 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="211" cy="25" r="4.5" fill="#1c2160"></circle><path d="M211 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="235" cy="25" r="4.5" fill="#1c2160"></circle><path d="M235 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="259" cy="25" r="4.5" fill="#1c2160"></circle><path d="M259 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="283" cy="25" r="4.5" fill="#1c2160"></circle><path d="M283 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="307" cy="25" r="4.5" fill="#1c2160"></circle><path d="M307 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="331" cy="25" r="4.5" fill="#1c2160"></circle><path d="M331 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="355" cy="25" r="4.5" fill="#1c2160"></circle><path d="M355 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+const M = { Bike: { c: '#0e8fa3', d: 'M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0' }, Subway: { c: '#2a35c8', d: 'M-4.6-4.6h9.2v9.2h-9.2z' }, Walk: { c: '#d9591c', d: 'M0-5.8L5.8 4.6H-5.8z' } };
+const hm = (m) => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const T = []; const D0 = new Date(2026, 7, 25);
+for (let i = 0; T.length < 42; i++) {
+  const d = new Date(D0); d.setDate(D0.getDate() + i); const wd = d.getDay();
+  if (wd === 0 || wd === 6 || rnd() < 0.35) continue;
+  if (i === 21) { T.push({ id: i, dep: 480, min: 27, mode: 'Bike', date: 'Tue 15 Sept' }); continue; }
+  const r = rnd(), mode = r < 0.47 ? 'Bike' : r < 0.9 ? 'Subway' : 'Walk';
+  const dep = Math.round(445 + (rnd() + rnd()) / 2 * 165), rush = Math.exp(-Math.pow((dep - 515) / 28, 2));
+  const min = Math.round(mode === 'Bike' ? 24 + rnd() * 6 : mode === 'Walk' ? 38 + rnd() * 5 : 24 + rush * 11 + rnd() * 7);
+  T.push({ id: i, dep, min, mode, date: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) });
+}
+const X = (m) => 44 + (m - 435) / 180 * 330, Y = (v) => 218 - v / 50 * 194;
+class Component extends DCLogic {
+  state = { at: 510, off: {}, pick: 21, note: '' };
+  renderVals() {
+    const s = this.state;
+    const vis = T.filter((t) => !s.off[t.mode]);
+    const near = (t) => Math.abs(t.dep - s.at) <= 15;
+    const p = vis.find((t) => t.id === s.pick);
+    return {
+      n: T.length, at: s.at, leave: hm(s.at), setAt: (e) => this.setState({ at: Number(e.target.value) }),
+      band: { x: Math.max(44, X(s.at - 15)), w: Math.min(374, X(s.at + 15)) - Math.max(44, X(s.at - 15)) },
+      ys: [0, 10, 20, 30, 40].map((v) => ({ v, y: Y(v), ty: Y(v) + 4, c: v ? '#c3d2f7' : '#1a2070' })), xs: [450, 480, 510, 540, 570, 600].map((m) => ({ v: hm(m), x: X(m) })),
+      marks: vis.map((t) => ({ d: M[t.mode].d, tr: 'translate(' + X(t.dep).toFixed(1) + ' ' + Y(t.min).toFixed(1) + ')' + (t.id === s.pick ? ' scale(1.7)' : ''), fill: M[t.mode].c, st: t.id === s.pick ? '#1a2070' : '#fcfdff', op: near(t) || t.id === s.pick ? 1 : 0.5 })),
+      picked: p ? p.date + ': left ' + hm(p.dep) + ', ' + p.mode.toLowerCase() + ', ' + p.min + ' min' : 'Tap a mark to see which day it was.',
+      note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      tapPlot: (e) => { const b = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - b.left) * 390 / b.width, y = (e.clientY - b.top) * 252 / b.height; let best = null, bd = 24; vis.forEach((t) => { const d = Math.hypot(X(t.dep) - x, Y(t.min) - y); if (d < bd) { bd = d; best = t.id; } }); this.setState({ pick: best }); },
+      legend: Object.keys(M).map((k) => ({ label: k, shape: M[k].d, on: !s.off[k], fill: s.off[k] ? '#c3cae8' : M[k].c, bd: s.off[k] ? '#d5dbf5' : '#8b96d8', fg: s.off[k] ? '#5d669e' : '#1a2070', td: s.off[k] ? 'line-through' : 'none', pick: () => this.setState({ off: { ...s.off, [k]: !s.off[k] } }) })),
+      est: Object.keys(M).map((k) => {
+        const v = T.filter((t) => t.mode === k && near(t)).map((t) => t.min).sort((a, b) => a - b), n = v.length;
+        const med = n % 2 ? v[(n - 1) / 2] : Math.round((v[n / 2 - 1] + v[n / 2]) / 2);
+        const ok = n >= 3, B = (q) => q / 50 * 480;
+        return { bx: ok ? B(v[0]) : 0, bw: ok ? B(v[n - 1] - v[0]) : 0, mx: ok ? B(med) : 0, mr: ok ? 7 : 0, label: k, shape: M[k].d, fill: M[k].c, val: n >= 3 ? med + ' min' : 'Not enough', note: n >= 3 ? 'Median of ' + n + ' trips, ' + v[0] + ' to ' + v[n - 1] : n === 0 ? 'No trips around then' : n + (n === 1 ? ' trip' : ' trips') + ' around then' };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

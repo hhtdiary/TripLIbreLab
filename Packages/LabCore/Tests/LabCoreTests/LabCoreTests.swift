@@ -48,6 +48,32 @@ final class TravelFileTests: XCTestCase {
         XCTAssertThrowsError(try Self.open("not-triplibre.sqlite")) { XCTAssertEqual($0 as? TravelFileError, .notTripLibre) }
     }
 
+    func testDeletedPlacesStayGone() throws {
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).sqlite")
+        defer { try? FileManager.default.removeItem(at: copy) }
+        try FileManager.default.copyItem(at: Self.fixtures.appendingPathComponent("travel-sample.sqlite"), to: copy)
+        let trip = try Self.sampleDay().1.trips[3], place = try XCTUnwrap(trip.destination.placeID)
+        XCTAssertEqual(trip.destination.name, "Grocery")
+        do {   // what TripLibre leaves behind: the trip still points at a place whose visits are deleted too
+            let db = try SQLiteConnection.readWrite(copy)
+            try db.query("UPDATE places SET deleted = 1 WHERE id = ?", [place])
+            try db.query("UPDATE visits SET deleted = 1 WHERE place_id = ?", [place])
+            try db.query("UPDATE trips SET destination_place_id = ?, route_polyline = NULL WHERE id = ?", [place, trip.id])
+        }
+        func destination() throws -> Stop? { try TravelFile(copy).trips.first { $0.id == trip.id }?.destination }
+        let stop = try XCTUnwrap(destination())
+        XCTAssertEqual(stop.name, "Unnamed place")
+        XCTAssertNil(stop.placeID)
+        XCTAssertNil(stop.coordinate)
+        do {   // a duplicate that was merged into the deleted place must not bring a name back either
+            let db = try SQLiteConnection.readWrite(copy)
+            let other = try XCTUnwrap(Self.sampleDay().1.trips[0].destination.placeID)
+            try db.query("UPDATE places SET merged_into = ? WHERE id = ?", [place, other])
+            try db.query("UPDATE trips SET destination_place_id = ? WHERE id = ?", [other, trip.id])
+        }
+        XCTAssertEqual(try destination()?.name, "Unnamed place")
+    }
+
     func testReadingLeavesTheFileUntouched() throws {
         let url = Self.fixtures.appendingPathComponent("travel-sample.sqlite")
         let before = try Data(contentsOf: url)
@@ -95,6 +121,29 @@ final class DiaryStoreTests: XCTestCase {
         entry.title = "  "
         try store.save(entry)
         XCTAssertTrue(try store.summaries().isEmpty)
+    }
+
+    func testNotesFollowARecordAcrossMidnight() throws {
+        let store = try DiaryStore(folder.appendingPathComponent("diary.sqlite"))
+        let before = DayKey("2026-09-15"), after = DayKey("2026-09-16")
+        let midnight = Date(timeIntervalSince1970: 1_789_531_200)
+        func anchor(_ id: String, _ from: Double, _ to: Double) -> RecordAnchor {
+            RecordAnchor(recordID: id, start: midnight.addingTimeInterval(from * 60), end: midnight.addingTimeInterval(to * 60),
+                         coordinate: Coordinate(40, -75), placeID: nil, label: id)
+        }
+        let note = DiaryEntry(kind: .whatIf, day: before, body: "x", anchor: anchor("trip", -2, 20))
+        try store.save(note)
+        // A newer export says the same trip left at 00:03. Another trip on the old day overlaps the old times.
+        let moved = anchor("trip", 3, 20), other = anchor("other", -5, 15), existing: Set = ["trip", "other"]
+        func open(_ record: RecordAnchor, _ day: DayKey) throws -> (linked: [String: DiaryEntry], loose: [DiaryEntry]) {
+            try store.attach(.whatIf, to: [record], day: day, span: DateInterval(start: record.start, end: record.end ?? record.start), existing: existing)
+        }
+        let old = try open(other, before)
+        XCTAssertTrue(old.linked.isEmpty, "the note must not jump to another trip while its own still exists")
+        XCTAssertTrue(old.loose.isEmpty)
+        XCTAssertEqual(try open(moved, after).linked["trip"]?.id, note.id)
+        XCTAssertEqual(try store.entries(.whatIf, day: after).first?.anchor, moved, "saved under its new day")
+        XCTAssertTrue(try store.entries(.whatIf, day: before).isEmpty)
     }
 
     func testHiddenPhotos() throws {

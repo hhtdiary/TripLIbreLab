@@ -31,7 +31,7 @@ want to remember on the other. This document records the decisions the app is bu
 TripLibre may rebuild trips and visits the user has not confirmed, so a record's ID can change between exports. Every
 note about a stop therefore stores the ID **and** the stop's time span, place and coordinates:
 
-1. Same ID: attached.
+1. Same ID: attached, even if the record has moved to another day. The rules below apply only when the ID is gone.
 2. Otherwise the stop that overlaps at least half of the shorter time span, and is the same place or within 300 m.
 3. Otherwise the note stays on its day, in a "Loose notes" list. It is never deleted.
 

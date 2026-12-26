@@ -147,12 +147,35 @@ public final class DiaryStore {
         }
     }
 
-    /// Entries of one kind that belong to a day, plus any written about a moment inside `span`: after TripLibre moves a
-    /// record to another date, its note is still found from the new page.
-    public func entries(_ kind: DiaryEntry.Kind, day: DayKey, span: DateInterval? = nil) throws -> [DiaryEntry] {
-        try db.query("""
-            SELECT * FROM entries WHERE kind = ? AND (day = ? OR (start_ts >= ? AND start_ts < ?)) ORDER BY start_ts, created_at
-            """, [kind.rawValue, day.text, span?.start.timeIntervalSince1970, span?.end.timeIntervalSince1970]).compactMap(Self.entry)
+    /// Entries of one kind that belong to a day, plus any about one of `records` or about a moment inside `span`, whatever
+    /// day they were written on.
+    public func entries(_ kind: DiaryEntry.Kind, day: DayKey, span: DateInterval? = nil, records: [String] = []) throws -> [DiaryEntry] {
+        let marks = Array(repeating: "?", count: records.count).joined(separator: ", ")
+        return try db.query("""
+            SELECT * FROM entries WHERE kind = ? AND (day = ? OR (start_ts >= ? AND start_ts < ?) OR record_id IN (\(marks)))
+            ORDER BY start_ts, created_at
+            """, [kind.rawValue, day.text, span?.start.timeIntervalSince1970, span?.end.timeIntervalSince1970] + records).compactMap(Self.entry)
+    }
+
+    /// Ties entries to the records of a day's page, and saves any new ID or date so they are found directly next time.
+    /// `existing` holds the IDs on every day: an entry whose record is now on another page belongs there, not here.
+    public func attach(_ kind: DiaryEntry.Kind, to records: [RecordAnchor], day: DayKey, span: DateInterval?,
+                       existing: Set<String>) throws -> (linked: [String: DiaryEntry], loose: [DiaryEntry]) {
+        let here = Set(records.map(\.recordID))
+        let found = try entries(kind, day: day, span: span, records: records.map(\.recordID)).filter { entry in
+            guard let id = entry.anchor?.recordID else { return true }
+            return here.contains(id) || !existing.contains(id)
+        }
+        var (linked, loose) = EntryLinker.link(found, to: records)
+        for record in records {
+            guard var entry = linked[record.recordID], entry.anchor?.recordID != record.recordID || entry.day != day else { continue }
+            entry.anchor = record
+            entry.day = day
+            try save(entry)
+            linked[record.recordID] = entry
+        }
+        loose.removeAll { $0.day != day }
+        return (linked, loose)
     }
 
     private static func entry(_ row: Row) -> DiaryEntry? {

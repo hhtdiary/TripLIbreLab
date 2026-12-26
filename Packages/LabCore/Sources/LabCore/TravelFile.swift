@@ -59,6 +59,9 @@ public final class TravelFile {
         days = tripsByDay.keys.sorted()
     }
 
+    /// Every trip and stop a note can be written about, on any day.
+    public private(set) lazy var recordIDs = Set(trips.flatMap { [$0.id, $0.destination.id] })
+
     public func tripCount(on key: DayKey) -> Int { tripsByDay[key]?.count ?? 0 }
 
     public func day(_ key: DayKey) -> DiaryDay {
@@ -91,7 +94,9 @@ public final class TravelFile {
 
     private static func readTrips(_ db: SQLiteConnection) throws -> [Trip] {
         var places: [String: Place] = [:]
-        for row in try db.query("SELECT id, name, lat, lon, category, merged_into FROM places") {
+        // `deleted` came with schema v2; older files can't have deleted places.
+        let onlyKept = try db.columns(of: "places").contains("deleted") ? " WHERE deleted = 0" : ""
+        for row in try db.query("SELECT id, name, lat, lon, category, merged_into FROM places" + onlyKept) {
             guard let id = row.text("id") else { continue }
             let name = row.text("name").flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }
             places[id] = Place(id: id, name: name, category: row.text("category"),
@@ -100,8 +105,8 @@ public final class TravelFile {
         func place(_ id: String?) -> Place? {
             var found = id.flatMap { places[$0] }
             for _ in 0..<10 {   // a bound, in case merges ever point in a circle
-                guard let next = found?.mergedInto, let target = places[next] else { break }
-                found = target
+                guard let next = found?.mergedInto else { break }
+                found = places[next]   // nothing, if the place it was merged into has since been deleted
             }
             return found
         }

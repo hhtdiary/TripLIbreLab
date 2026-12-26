@@ -184,23 +184,16 @@ final class AppModel {
     private func loadWriting(_ day: DiaryDay) {
         dayEntry = attempt { try store?.entries(.day, day: day.key).first }
         let span = day.trips.first.flatMap { first in day.trips.last.map { DateInterval(start: first.departure, end: max($0.arrival, first.departure).addingTimeInterval(1)) } }
+        let existing = travel?.recordIDs ?? []
         func link(_ kind: DiaryEntry.Kind, _ records: [RecordAnchor]) -> (linked: [String: DiaryEntry], loose: [DiaryEntry]) {
-            let found = attempt { try store?.entries(kind, day: day.key, span: span) } ?? []
-            var result = EntryLinker.link(found, to: records)
-            for record in records {   // remember a new ID or date, so the note is found directly next time
-                guard var entry = result.linked[record.recordID], entry.anchor?.recordID != record.recordID || entry.day != day.key else { continue }
-                entry.anchor = record
-                entry.day = day.key
-                _ = attempt { try store?.save(entry) }
-                result.linked[record.recordID] = entry
-            }
-            return (result.linked, result.loose.filter { $0.day == day.key })
+            attempt { try store?.attach(kind, to: records, day: day.key, span: span, existing: existing) } ?? ([:], [])
         }
         let stops = link(.stop, day.trips.map { RecordAnchor($0.destination) })
         stopNotes = stops.linked
         looseNotes = stops.loose
         answerEntries = link(.whatIf, day.trips.map { RecordAnchor($0) }).linked
         answers = answerEntries.compactMapValues { WhatIfAnswer(json: $0.body) }
+        reloadContents()   // a note may just have moved to this day
     }
 
     // MARK: Writing. Every change is saved at once, so there is no Save button and nothing to lose.

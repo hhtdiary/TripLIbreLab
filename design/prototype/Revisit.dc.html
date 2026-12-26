@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revisit a trip, iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="height: {{rootH}}; font-family: 'Newsreader',Georgia,serif; font-size: 17px; line-height: 1.35; color: #1a2070; font-variant-numeric: lining-nums tabular-nums">
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{ true }}"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #1c2160; color: #1a2070; font-family: 'Newsreader',Georgia,serif; font-size: 17px; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums">
+<nav aria-label="Sections" style="position: absolute; left: 20px; right: 20px; top: 770px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><a href="Main.dc.html" aria-current="page" style="height: 50px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #fcfdff; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 600">Day</a><a href="SameTrip.dc.html" style="height: 44px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #c9f3fb; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 500">Same trip</a><a href="Seasons.dc.html" style="height: 44px; display: grid; place-items: center; border-radius: 0 0 10px 10px; background: #ffd6e6; color: #1a2070; text-decoration: none; font-size: 16px; font-weight: 500">Seasons</a></nav>
+<div style="position: absolute; left: 8px; top: 52px; width: 374px; height: 718px; box-sizing: border-box; padding-top: 24px; display: flex; flex-direction: column; border-radius: 6px 6px 10px 10px; background-color: #fcfdff; background-image: linear-gradient(#dfe9ff 1px, transparent 1px), linear-gradient(90deg, #dfe9ff 1px, transparent 1px); background-size: 22px 22px">
+<header style="flex: none; padding: 0 16px 8px 6px; display: flex; align-items: flex-start; gap: 2px">
+<sc-if value="{{embedded}}" hint-placeholder-val="{{ false }}"><button onClick="{{close}}" aria-label="Back to the day" style="width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+<sc-if value="{{standalone}}" hint-placeholder-val="{{ true }}"><a href="Main.dc.html" aria-label="Back to the day" style="width: 44px; height: 44px; display: grid; place-items: center; color: #1a2070"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></sc-if>
+<div style="padding-top: 4px"><h1 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 28px; line-height: 1.15; font-size: 26px">{{t.a}} to {{t.b}}</h1><p style="margin: 2px 0 0; color: #46508f; font-size: 16px">{{when}}, {{t.mode}}, {{mins}} min</p></div></header><div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 {{px}} 12px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<p style="margin: 0 0 2px; color: #46508f">Imagine the conditions were</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 14px"><sc-for list="{{conds}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><span style="padding: 3px 7px; background: {{c.hl}}; border-bottom: 1.5px dotted #46508f">{{c.label}}</span></button></sc-for></div>
+</div>
+<div>
+<h2 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 21px; line-height: 1.25; margin-bottom: 4px">{{ask}}</h2>
+<div style="display: grid; grid-template-columns: {{cols}}; column-gap: 20px"><sc-for list="{{choices}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 45px; padding: 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; border-bottom: 1px solid #a9bdf0; text-align: left; display: flex; align-items: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M4 5.5L19.5 4.5L20 19.5L4.5 20Z" stroke="#1a2070" stroke-width="1.8" stroke-linejoin="round"></path><path d="M6 12L11 18L22 2" stroke="#c4144d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="{{c.op}}"></path></svg>{{c.label}}</button></sc-for></div>
+</div>
+<sc-if value="{{isMode}}" hint-placeholder-val="{{ false }}"><div>
+<p style="margin: 0; color: #46508f">Which way?</p>
+<sc-for list="{{modes}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="width: 100%; min-height: 48px; padding: 2px 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; border-bottom: 1px solid #a9bdf0; text-align: left; display: flex; align-items: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M4 5.5L19.5 4.5L20 19.5L4.5 20Z" stroke="#1a2070" stroke-width="1.8" stroke-linejoin="round"></path><path d="M6 12L11 18L22 2" stroke="#c4144d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="{{c.op}}"></path></svg><span style="flex: 1"><span style="font-weight: 600">{{c.label}}</span><span style="display: block; font-size: 15px; color: #46508f">{{c.why}}</span></span><span style="white-space: nowrap">{{c.est}}</span></button></sc-for>
+</div></sc-if>
+<sc-if value="{{isTime}}" hint-placeholder-val="{{ false }}"><div>
+<label for="shift" style="display: block; font-weight: 600">Leave at {{newTime}}</label>
+<input id="shift" type="range" min="-90" max="90" step="5" value="{{shift}}" onInput="{{setShift}}" onChange="{{setShift}}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #c4144d">
+<p style="margin: 0; font-size: 15px; color: #46508f">{{shiftText}}</p>
+</div></sc-if>
+<sc-if value="{{isPlace}}" hint-placeholder-val="{{ false }}"><div>
+<label for="where" style="display: block; color: #46508f">Where instead?</label>
+<input id="where" type="text" value="{{place}}" onInput="{{setPlace}}" onChange="{{setPlace}}" placeholder="A place or a kind of place" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #1a2070; border-radius: 0; background: transparent; color: #a3123f; font-family: 'Caveat',cursive; font-weight: 600; font-size: 24px">
+</div></sc-if>
+<div>
+<p style="margin: 0; color: #46508f">Circle what decides it</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 4px"><sc-for list="{{reasons}}" as="c" hint-placeholder-count="7"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="position: relative; min-height: 44px; padding: 0 13px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 2px; width: 100%; height: 40px; opacity: {{c.op}}"><path d="M14 9C34 1 80 1 94 13C104 26 74 38 42 37C12 36 -2 26 6 15C11 8 28 4 52 4" fill="none" stroke="#c4144d" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></svg>{{c.label}}</button></sc-for></div>
+</div>
+</div>
+<footer style="flex: none; padding: 8px {{px}} 12px; border-top: 2px dashed #c4144d">
+<p aria-live="polite" style="margin: 0; min-height: 27px; font-family: 'Caveat',cursive; font-weight: 600; font-size: 23px; line-height: 1.15; color: #a3123f">{{say}}</p>
+<p style="margin: 2px 0 0; font-size: 14px; font-style: italic; color: #46508f">Hypothetical: an answer in hindsight, not a forecast.</p>
+</footer>
+</div>
+<svg width="374" height="34" viewBox="0 0 374 34" aria-hidden="true" style="position: absolute; left: 8px; top: 36px; z-index: 2"><circle cx="19" cy="25" r="4.5" fill="#1c2160"></circle><path d="M19 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="43" cy="25" r="4.5" fill="#1c2160"></circle><path d="M43 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="67" cy="25" r="4.5" fill="#1c2160"></circle><path d="M67 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="91" cy="25" r="4.5" fill="#1c2160"></circle><path d="M91 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="115" cy="25" r="4.5" fill="#1c2160"></circle><path d="M115 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="139" cy="25" r="4.5" fill="#1c2160"></circle><path d="M139 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="163" cy="25" r="4.5" fill="#1c2160"></circle><path d="M163 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="187" cy="25" r="4.5" fill="#1c2160"></circle><path d="M187 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="211" cy="25" r="4.5" fill="#1c2160"></circle><path d="M211 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="235" cy="25" r="4.5" fill="#1c2160"></circle><path d="M235 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="259" cy="25" r="4.5" fill="#1c2160"></circle><path d="M259 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="283" cy="25" r="4.5" fill="#1c2160"></circle><path d="M283 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="307" cy="25" r="4.5" fill="#1c2160"></circle><path d="M307 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="331" cy="25" r="4.5" fill="#1c2160"></circle><path d="M331 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path><circle cx="355" cy="25" r="4.5" fill="#1c2160"></circle><path d="M355 25V9a4 4 0 0 1 8 0v8" fill="none" stroke="#c3cbf5" stroke-width="3" stroke-linecap="round"></path></svg>
+</div></sc-if>
+<sc-if value="{{isSpread}}" hint-placeholder-val="{{ false }}"><div style="height: 730px; display: flex; flex-direction: column"><header style="flex: none; padding: 0 0 10px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h1 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 28px; line-height: 1.15; font-size: 26px">What if?</h1><sc-if value="{{embedded}}" hint-placeholder-val="{{ true }}"><button onClick="{{close}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap">Back to diary</button></sc-if></div><p style="margin: 2px 0 0; color: #46508f; font-size: 16px">{{t.a}} to {{t.b}} at {{when}}, {{t.mode}}, {{mins}} min</p></header><div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 {{px}} 12px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<p style="margin: 0 0 2px; color: #46508f">Imagine the conditions were</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 14px"><sc-for list="{{conds}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><span style="padding: 3px 7px; background: {{c.hl}}; border-bottom: 1.5px dotted #46508f">{{c.label}}</span></button></sc-for></div>
+</div>
+<div>
+<h2 style="margin: 0; font-family: 'Fraunces',Georgia,serif; font-weight: 600; font-size: 21px; line-height: 1.25; margin-bottom: 4px">{{ask}}</h2>
+<div style="display: grid; grid-template-columns: {{cols}}; column-gap: 20px"><sc-for list="{{choices}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 45px; padding: 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; border-bottom: 1px solid #a9bdf0; text-align: left; display: flex; align-items: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M4 5.5L19.5 4.5L20 19.5L4.5 20Z" stroke="#1a2070" stroke-width="1.8" stroke-linejoin="round"></path><path d="M6 12L11 18L22 2" stroke="#c4144d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="{{c.op}}"></path></svg>{{c.label}}</button></sc-for></div>
+</div>
+<sc-if value="{{isMode}}" hint-placeholder-val="{{ false }}"><div>
+<p style="margin: 0; color: #46508f">Which way?</p>
+<sc-for list="{{modes}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="width: 100%; min-height: 48px; padding: 2px 0; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer; border-bottom: 1px solid #a9bdf0; text-align: left; display: flex; align-items: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none"><path d="M4 5.5L19.5 4.5L20 19.5L4.5 20Z" stroke="#1a2070" stroke-width="1.8" stroke-linejoin="round"></path><path d="M6 12L11 18L22 2" stroke="#c4144d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="{{c.op}}"></path></svg><span style="flex: 1"><span style="font-weight: 600">{{c.label}}</span><span style="display: block; font-size: 15px; color: #46508f">{{c.why}}</span></span><span style="white-space: nowrap">{{c.est}}</span></button></sc-for>
+</div></sc-if>
+<sc-if value="{{isTime}}" hint-placeholder-val="{{ false }}"><div>
+<label for="shift" style="display: block; font-weight: 600">Leave at {{newTime}}</label>
+<input id="shift" type="range" min="-90" max="90" step="5" value="{{shift}}" onInput="{{setShift}}" onChange="{{setShift}}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #c4144d">
+<p style="margin: 0; font-size: 15px; color: #46508f">{{shiftText}}</p>
+</div></sc-if>
+<sc-if value="{{isPlace}}" hint-placeholder-val="{{ false }}"><div>
+<label for="where" style="display: block; color: #46508f">Where instead?</label>
+<input id="where" type="text" value="{{place}}" onInput="{{setPlace}}" onChange="{{setPlace}}" placeholder="A place or a kind of place" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #1a2070; border-radius: 0; background: transparent; color: #a3123f; font-family: 'Caveat',cursive; font-weight: 600; font-size: 24px">
+</div></sc-if>
+<div>
+<p style="margin: 0; color: #46508f">Circle what decides it</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 4px"><sc-for list="{{reasons}}" as="c" hint-placeholder-count="7"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="position: relative; min-height: 44px; padding: 0 13px; border: 0; background: transparent; color: #1a2070; font: inherit; cursor: pointer"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 2px; width: 100%; height: 40px; opacity: {{c.op}}"><path d="M14 9C34 1 80 1 94 13C104 26 74 38 42 37C12 36 -2 26 6 15C11 8 28 4 52 4" fill="none" stroke="#c4144d" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></svg>{{c.label}}</button></sc-for></div>
+</div>
+</div>
+<footer style="flex: none; padding: 8px {{px}} 12px; border-top: 2px dashed #c4144d">
+<p aria-live="polite" style="margin: 0; min-height: 27px; font-family: 'Caveat',cursive; font-weight: 600; font-size: 23px; line-height: 1.15; color: #a3123f">{{say}}</p>
+<p style="margin: 2px 0 0; font-size: 14px; font-style: italic; color: #46508f">Hypothetical: an answer in hindsight, not a forecast.</p>
+</footer></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"trip": {"editor": null}, "saved": {"editor": null}, "spread": {"editor": null}, "onClose": {"editor": null}, "onLive": {"editor": null}, "$preview": {"width": 390, "height": 844}}'>
+const DEF = {"id":3,"start":1080,"end":1115,"m":2088,"mode":"Walk, subway, walk","a":"Penn","b":"Grocery","raw":true,"pts":[[-2388,44],[-2191,160],[-1993,269],[-1795,365],[-1597,443],[-1399,500],[-1201,536],[-1003,552],[-805,549],[-607,534],[-409,512]]};
+const hm = (m) => { m = (Math.round(m) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+const CONDS = ['As it was', 'Raining', 'In a hurry', 'Carrying bags'];
+const CHOICES = [['same','Do the same again'],['mode','Go another way'],['time','Leave at another time'],['place','Go somewhere else'],['stay','Not go at all']];
+class Component extends DCLogic {
+  state = { cond: 'As it was', all: {} };
+  trip() { return this.props.trip || DEF; }
+  ans() { return this.state.all[this.trip().id] || (this.props.saved && this.props.saved.raw) || {}; }
+  sum(a) { const t = this.trip(); return CONDS.filter((c) => a[c] && a[c].choice).map((c) => (c === 'As it was' ? '' : 'if ' + { 'Raining': 'raining', 'In a hurry': 'in a hurry', 'Carrying bags': 'carrying bags' }[c] + ', ') + this.say(a[c], t)).join('; '); }
+  put(patch) {
+    const c = this.state.cond, old = this.ans(), a = { ...old, [c]: { ...(old[c] || {}), ...patch } }, id = this.trip().id;
+    this.setState({ all: { ...this.state.all, [id]: a } });
+    if (this.props.onLive) this.props.onLive(id, { raw: a, summary: this.sum(a) });
+  }
+  say(x, t) {
+    if (!x || !x.choice) return '';
+    if (x.choice === 'same') return 'do the same again';
+    if (x.choice === 'mode') return x.mode ? (x.mode === 'Transit' ? 'take transit' : x.mode.toLowerCase()) : 'go another way';
+    if (x.choice === 'time') return 'leave at ' + hm(t.start + (x.shift || 0));
+    if (x.choice === 'place') return x.place ? 'go to ' + x.place : 'go somewhere else';
+    return 'not go';
+  }
+  renderVals() {
+    const t = this.props.trip || DEF, s = this.state, a = this.ans(), x = a[s.cond] || {};
+    const sel = (on) => on ? { hl: '#fff06a', op: 1, on: true } : { hl: 'transparent', op: 0, on: false };
+    const mins = t.end - t.start, embedded = !!this.props.onClose, spread = !!this.props.spread;
+    const first = t.mode.split(',')[0];
+    const opts = [['Bike', '~' + Math.round(t.m / (2389 / 27)) + ' min', 'At your pace this morning'], ['Walk', '~' + Math.round(t.m / (701 / 12)) + ' min', 'At your pace before lunch'], ['Drive', 'No estimate', 'Your one car trip has no GPS track'], ['Transit', 'No estimate', 'Lab has no timetable']]
+      .filter(([n]) => !(t.mode.includes('subway') ? n === 'Transit' : n === first || (n === 'Drive' && first === 'Car')));
+    const done = CONDS.filter((c) => a[c] && a[c].choice);
+    const summary = this.sum(a);
+    const sh = x.shift || 0;
+    return {
+      t, mins, km: (t.m / 1000).toFixed(1), when: hm(t.start), embedded, standalone: !embedded, close: this.props.onClose,
+      conds: CONDS.map((c) => ({ ...sel(c === s.cond), label: c + (a[c] && a[c].choice ? ' \u2713' : ''), pick: () => this.setState({ cond: c }) })),
+      choices: CHOICES.map(([id, label]) => ({ ...sel(x.choice === id), label, pick: () => this.put({ choice: id }) })),
+      isMode: x.choice === 'mode', isTime: x.choice === 'time', isPlace: x.choice === 'place',
+      modes: opts.map(([label, est, why]) => ({ ...sel(x.mode === label), label, est, why, pick: () => this.put({ mode: label }) })),
+      shift: sh, setShift: (e) => this.put({ shift: Number(e.target.value) }), newTime: hm(t.start + sh),
+      shiftText: sh === 0 ? 'The time you actually left' : Math.abs(sh) + ' min ' + (sh < 0 ? 'earlier' : 'later') + ' than you left',
+      place: x.place || '', setPlace: (e) => this.put({ place: e.target.value }),
+      reasons: ['Time','Cost','Effort','Weather','Habit','Company','No real choice'].map((r) => ({ ...sel((x.why || []).includes(r)), label: r, pick: () => { const w = x.why || []; this.put({ why: w.includes(r) ? w.filter((q) => q !== r) : w.concat([r]) }); } })),
+      isPhone: !spread, isSpread: spread, rootH: spread ? '730px' : '844px', ask: spread ? 'To get to ' + t.b + ', I would' : 'You wanted to get to ' + t.b + '. What would you do?', px: spread ? '0px' : '16px', cols: spread ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)',
+      say: summary ? 'I would ' + summary + '.' : 'I would...',
+    };
+  }
+}
+</script>
+</body>
+</html>

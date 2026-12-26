@@ -1,0 +1,67 @@
+# Generate the Xcode project with:  xcodegen generate   (or `make project`)
+name: TripLibreLab
+options:
+  bundleIdPrefix: com.zyang91
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Pick your own team in Signing & Capabilities, or set DEVELOPMENT_TEAM here.
+    CODE_SIGN_STYLE: Automatic
+packages:
+  LabCore:
+    path: Packages/LabCore
+targets:
+  TripLibreLab:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      # The synthetic day behind "Try the sample day". The same file the tests use.
+      - path: fixtures/travel-sample.sqlite
+        buildPhase: resources
+    dependencies:
+      - package: LabCore
+    scheme:
+      testTargets: [TripLibreLabUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zyang91.triplibrelab
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+    info:
+      path: App/Support/Info.plist
+      properties:
+        CFBundleDisplayName: TripLibreLab
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        # The page is always paper on a dark desk, so the status bar is always light.
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: "TripLibreLab finds the photos you took on a day and shows them next to that day’s trips. They stay in your photo library; nothing is copied or uploaded."
+        ITSAppUsesNonExemptEncryption: false
+  TripLibreLabUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: TripLibreLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zyang91.triplibrelab.uitests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES

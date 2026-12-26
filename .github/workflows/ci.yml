@@ -1,7 +1,6 @@
 name: CI
 
-# Same shape as TripLibre's CI, minus the Swift jobs (lint, build, tests) and the SwiftUI accessibility
-# workflow: there is no Swift code in this repository yet. Those jobs come back with the iOS app.
+# Same shape as TripLibre's CI, minus SwiftFormat and the SwiftUI accessibility workflow.
 
 on:
   push:
@@ -64,3 +63,22 @@ jobs:
         run: make test
       - name: Inspector verdict on every fixture
         run: make contract-check
+
+  app:
+    name: App (SwiftLint, LabCore tests, build)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Install XcodeGen and SwiftLint
+        run: brew install xcodegen swiftlint
+      - name: Project is in sync with project.yml
+        run: |
+          make project
+          git diff --exit-code -- TripLibreLab.xcodeproj App/Support/Info.plist
+      - run: make swift-lint
+      - run: make core-test
+      - run: make app-build

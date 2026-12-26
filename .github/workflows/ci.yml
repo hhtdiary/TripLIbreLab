@@ -78,7 +78,9 @@ jobs:
       - name: Project is in sync with project.yml
         run: |
           make project
-          git diff --exit-code -- TripLibreLab.xcodeproj App/Support/Info.plist
+          # Not the scheme: newer XcodeGen versions add attributes to it that older ones don't write.
+          git diff --exit-code -- TripLibreLab.xcodeproj/project.pbxproj App/Support/Info.plist || {
+            echo "::error::TripLibreLab.xcodeproj is out of date. Run 'make project' and commit it."; exit 1; }
       - run: make swift-lint
       - run: make core-test
       - run: make app-build

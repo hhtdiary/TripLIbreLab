@@ -24,7 +24,7 @@ struct WhatIfView: View {
                 Button("Back to diary") { model.whatIfTrip = nil }.buttonStyle(LinkStyle())
             }
             .padding(.horizontal, margin)
-            Text("\(trip.origin.name) to \(trip.destination.name) at \(trip.clock()), \(trip.modeText.lowercased()), \(trip.minutes) min")
+            Text("\(trip.origin.name) to \(trip.destination.name) at \(trip.clock()), \(trip.modeText.lowercased()), \(trip.length)")
                 .font(.small).foregroundStyle(Ink.soft).padding(.horizontal, margin)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {

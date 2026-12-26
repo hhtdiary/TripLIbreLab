@@ -34,6 +34,34 @@ final class TravelFileTests: XCTestCase {
         }
     }
 
+    /// A flight with one long straight leg in its simplified route. Found in a real export.
+    func testALongLegIsOnlyAGapWhereTheFixesStop() throws {
+        let sample = try Self.sampleDay().1.trips[5]
+        let route = [0, 0.001, 0.002, 0.003, 0.004, 0.2, 0.201, 0.202, 0.203].map { Coordinate(40, -75 + $0) }
+        func encode(_ path: [Coordinate]) -> String {
+            var text = "", last = (0, 0)
+            for place in path {
+                let now = (Int((place.latitude * 1e5).rounded()), Int((place.longitude * 1e5).rounded()))
+                for delta in [now.0 - last.0, now.1 - last.1] {
+                    var value = delta < 0 ? ~(delta << 1) : delta << 1
+                    while value >= 0x20 { text.unicodeScalars.append(UnicodeScalar(UInt8((value & 0x1f) | 0x20) + 63)); value >>= 5 }
+                    text.unicodeScalars.append(UnicodeScalar(UInt8(value) + 63))
+                }
+                last = now
+            }
+            return text
+        }
+        let trip = Trip(id: "flight", departure: sample.departure, arrival: sample.arrival, timeZone: sample.timeZone, origin: sample.origin,
+                        destination: sample.destination, modes: ["flight"], distance: nil, encodedRoute: encode(route), hasGap: true)
+        func fixes(_ range: [Double]) -> [TrackPoint] {
+            range.enumerated().map { TrackPoint(time: trip.departure.addingTimeInterval(Double($0.offset + 1)), coordinate: Coordinate(40, -75 + $0.element)) }
+        }
+        let everywhere = Array(stride(from: 0, through: 0.203, by: 0.001))
+        XCTAssertEqual(TripTrack(trip, points: fixes(everywhere)).lines.map(\.isGuess), [false])
+        XCTAssertEqual(TripTrack(trip, points: fixes(everywhere.filter { $0 < 0.05 || $0 > 0.15 })).lines.map(\.isGuess), [false, true, false])
+        XCTAssertEqual(TripTrack(trip, points: []).lines.map(\.isGuess), [false, true, false])
+    }
+
     func testMissingGPSOldAndNewerFiles() throws {
         let bare = try Self.open("travel-no-gps.sqlite")
         let day = bare.day(bare.days[0])
@@ -225,6 +253,10 @@ final class LinkingTests: XCTestCase {
         XCTAssertEqual(Pace(.bike, from: trips)?.minutes(for: trips[3].distance ?? 0), 24)
         XCTAssertEqual(Pace(.walk, from: trips)?.tripCount, 2)
         XCTAssertNil(Pace(.drive, from: trips))
+        let walk = trips[1]
+        let jittery = Trip(id: "jitter", departure: walk.departure, arrival: walk.departure.addingTimeInterval(300), timeZone: walk.timeZone, origin: walk.origin,
+                           destination: walk.destination, modes: ["walk"], distance: 1200, encodedRoute: walk.encodedRoute, hasGap: false)
+        XCTAssertEqual(Pace(.walk, from: trips + [jittery]), Pace(.walk, from: trips), "14 km/h is not a walk")
     }
 
     func testDaylightSavingDay() throws {

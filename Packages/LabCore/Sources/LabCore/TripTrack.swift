@@ -39,23 +39,27 @@ public struct TripTrack: Sendable {
         if shape.count >= 2 { path = shape } else if !points.isEmpty { path = points.map(\.coordinate) } else { path = ends.count == 2 ? ends : [] }
         hasGap = trip.hasGap
         if !points.isEmpty { fidelity = .measured } else if shape.count >= 2 { fidelity = .shape } else { fidelity = path.isEmpty ? .none : .schematic }
-        lines = fidelity == .schematic ? [Line(path: path, isGuess: true)] : Self.split(path, hasGap: trip.hasGap)
+        lines = fidelity == .schematic ? [Line(path: path, isGuess: true)] : Self.split(path, hasGap: trip.hasGap, points: points)
     }
 
     public var isEmpty: Bool { path.isEmpty }
     public var coordinates: [Coordinate] { path }
 
+    private var isDotted: Bool { lines.contains(where: \.isGuess) }
+
     public var caption: String {
         switch fidelity {
-        case .measured: hasGap ? "Recorded GPS, dotted where it went silent" : "Recorded GPS"
-        case .shape: hasGap ? "Recorded route, dotted where GPS went silent; timing interpolated" : "Recorded route, timing interpolated"
+        case .measured: !hasGap ? "Recorded GPS" : isDotted ? "Recorded GPS, dotted where it went silent" : "Recorded GPS, silent for part of the trip"
+        case .shape: hasGap && isDotted ? "Recorded route, dotted where GPS went silent; timing interpolated" : "Recorded route, timing interpolated"
         case .schematic: "Schematic: no GPS track"
         case .none: "No location was recorded for this trip"
         }
     }
 
-    /// Cuts the route where one leg is a jump: at least 1 km and 8 times the usual leg, as TripLibre does.
-    private static func split(_ path: [Coordinate], hasGap: Bool) -> [Line] {
+    /// Cuts the route where one leg is a jump: at least 1 km and 8 times the usual leg, as TripLibre does. A stored route
+    /// is simplified, so a straight stretch of a flight or railway is one long leg too; it is only a guess if the fixes
+    /// themselves leave that much of it uncovered.
+    private static func split(_ path: [Coordinate], hasGap: Bool, points: [TrackPoint]) -> [Line] {
         guard path.count >= 2 else { return [] }
         let legs = zip(path, path.dropFirst()).map { $0.distance(to: $1) }
         let limit = max(1000, 8 * legs.sorted()[legs.count / 2])
@@ -63,7 +67,7 @@ public struct TripTrack: Sendable {
         var lines: [Line] = [], run = [path[0]]
         for (index, leg) in legs.enumerated() {
             let next = path[index + 1]
-            if leg >= limit {
+            if leg >= limit, silentStretch(from: path[index], to: next, length: leg, points) >= limit {
                 if run.count > 1 { lines.append(Line(path: run, isGuess: false)) }
                 lines.append(Line(path: [path[index], next], isGuess: true))
                 run = [next]
@@ -73,6 +77,13 @@ public struct TripTrack: Sendable {
         }
         if run.count > 1 { lines.append(Line(path: run, isGuess: false)) }
         return lines
+    }
+
+    /// The longest part of a leg, in metres, without a fix.
+    private static func silentStretch(from a: Coordinate, to b: Coordinate, length: Double, _ points: [TrackPoint]) -> Double {
+        let covered = points.map(\.coordinate).filter { $0.distance(toSegment: a, b) <= 100 }.map { min($0.distance(to: a), length) }
+        let marks = ([0, length] + covered).sorted()
+        return zip(marks, marks.dropFirst()).map { $1 - $0 }.max() ?? length
     }
 
     /// Where the dot is at a moment of the trip: between timed fixes when there are any, else at an even pace.

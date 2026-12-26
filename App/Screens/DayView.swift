@@ -252,7 +252,7 @@ private struct TripLine: View {
                     Rectangle().fill(Ink.margin).frame(width: 1.5).padding(.vertical, 2)
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(trip.origin.name) to \(trip.destination.name)").font(.system(.body, design: .serif, weight: .semibold))
-                        Text("\(trip.modeText), \(trip.minutes) min").font(.small).foregroundStyle(Ink.soft)
+                        Text("\(trip.modeText), \(trip.length)").font(.small).foregroundStyle(Ink.soft)
                     }
                     .padding(.leading, 10)
                     Spacer(minLength: 0)
@@ -290,7 +290,7 @@ private struct StopLine: View {
                     Text(stop.name).font(.system(.body, design: .serif, weight: .semibold)).lineLimit(2)
                     Text(stay).font(.small).foregroundStyle(Ink.soft)
                 }
-                .frame(width: 118, alignment: .leading)
+                .frame(width: 160, alignment: .leading)
             }
             HandText(label: "Note about \(stop.name), \(stay)", prompt: isSelected ? "Write about \(stop.name)" : showsName ? "" : "At \(stop.name)",
                      onFocus: { if !isSelected || model.isPlaying { model.select(trip, at: trip.arrival) } },

@@ -343,6 +343,7 @@ final class AppModel {
 }
 
 extension Trip {
+    var length: String { minutes < 1 ? "under 1 min" : Clock.length(arrival.timeIntervalSince(departure)) }
     func clock(_ shiftMinutes: Int = 0) -> String { Clock.text(departure.addingTimeInterval(Double(shiftMinutes) * 60), timeZone) }
 }
 

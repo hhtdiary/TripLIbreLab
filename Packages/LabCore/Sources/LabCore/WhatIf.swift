@@ -93,17 +93,19 @@ public struct Pace: Equatable, Sendable {
     public let tripCount: Int
 
     public init?(_ way: WhatIfAnswer.Way, from trips: [Trip]) {
-        let modes: Set<String>
+        let modes: Set<String>, plausible: ClosedRange<Double>   // metres per minute
         switch way {
-        case .bike: modes = ["bicycle"]
-        case .walk: modes = ["walk"]
+        case .bike: (modes, plausible) = (["bicycle"], 80...600)   // 5 to 36 km/h
+        case .walk: (modes, plausible) = (["walk"], 35...115)   // 2 to 7 km/h
         case .drive, .transit: return nil   // traffic and timetables are not in the diary
         }
         let speeds = trips.compactMap { trip -> Double? in
             let minutes = trip.arrival.timeIntervalSince(trip.departure) / 60
             guard trip.modes.count == 1, modes.contains(trip.modes[0]), !trip.hasGap, trip.encodedRoute != nil,
                   let metres = trip.distance, metres >= 300, minutes >= 2 else { return nil }
-            return metres / minutes
+            // GPS jitter between buildings stretches short walks, which would make everyone a runner.
+            let speed = metres / minutes
+            return plausible.contains(speed) ? speed : nil
         }.sorted()
         guard !speeds.isEmpty else { return nil }
         let middle = speeds.count / 2

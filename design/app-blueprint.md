@@ -11,11 +11,11 @@ want to remember on the other. This document records the decisions the app is bu
 | Topic | Decision |
 | --- | --- |
 | Devices | One app for iPhone and iPad. iPad in landscape shows an open spread; everything narrower shows one page. |
-| Back end | None. No account, no server, and Lab sends nothing. Opening a photo may let iOS fetch it from your own iCloud Photos. |
+| Back end | None. No account, no server, and Lab sends no diary data. Showing a map asks Apple for the area on screen, and opening a photo may let iOS fetch it from your own iCloud Photos. |
 | Travel data | The chosen `travel.sqlite` is copied into the app and opened read-only. Lab never writes to it. |
 | Diary text | Stored on the device in Lab's own SQLite database, `diary.sqlite`. |
 | Photos | Linked, not copied. Lab asks for photo access, then finds the photos taken that day by itself. |
-| Map | Drawn in ink on the page from recorded coordinates. No map tiles, so it works offline. |
+| Map | Recorded routes in ink on a muted Apple map (MapKit). Without a connection the map is blank and the ink remains. |
 | What if? | Optional. A hypothetical answer in hindsight, always marked as such, never a prediction. |
 
 ## The day page
@@ -44,6 +44,11 @@ note about a stop therefore stores the ID **and** the stop's time span, place an
 4. Any photo can be hidden from the diary. That never touches the photo itself.
 
 A linked photo that is deleted from the photo library also disappears from the diary.
+
+## Why there is a map after all
+
+The first version drew routes on blank paper. With a real export that was too abstract: a line without streets does not
+say where it is. The map is kept quiet, without points of interest, so the recorded route stays the main thing.
 
 ## Not lost by accident
 

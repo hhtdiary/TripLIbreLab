@@ -66,7 +66,7 @@ struct ContentsView: View {
                 }
             }
             Rule().padding(.vertical, 8)
-            Text("Your words are saved only on this device, in Lab’s own file. Photos stay in your photo library. Deleting the app deletes your words, so keep a copy.").font(.print)
+            Text("Your words are saved only on this device, in Lab’s own file. Photos stay in your photo library. Maps come from Apple, which sees the area shown. Deleting the app deletes your words, so keep a copy.").font(.print)
             if let copy { ShareLink(item: copy) { Text("Save a copy of your words") }.buttonStyle(LinkStyle()) }
         }
         .disabled(model.isImporting)

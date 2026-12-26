@@ -24,7 +24,7 @@ struct DayView: View {
             VStack(alignment: .leading, spacing: 0) {
                 DayHeader(day: day).padding(.horizontal, 16)
                 if !day.trips.isEmpty {
-                    RouteMap().frame(height: 190)
+                    RouteMap().frame(height: 230).padding(EdgeInsets(top: 4, leading: 16, bottom: 6, trailing: 16))
                     ReplayBar().padding(.horizontal, 16)
                 }
                 Rule(isHeavy: true)
@@ -55,7 +55,7 @@ struct DayView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             DayHeader(day: day)
                             if !day.trips.isEmpty {
-                                RouteMap().frame(minHeight: 230, maxHeight: .infinity)
+                                RouteMap().frame(minHeight: 260, maxHeight: .infinity).padding(.vertical, 6)
                                 ReplayBar()
                             }
                             Spacer(minLength: 0)

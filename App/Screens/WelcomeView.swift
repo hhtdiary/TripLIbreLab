@@ -20,7 +20,7 @@ struct WelcomeView: View {
                 .disabled(model.isImporting)
                 Button("Try the sample day") { Task { await model.openSample() } }.buttonStyle(LinkStyle())
                 Rule()
-                Text("Your diary, your words and your photos stay on this device. There is no account and no server.").font(.small).foregroundStyle(Ink.soft)
+                Text("Your diary, your words and your photos stay on this device. There is no account and no server. Maps come from Apple, which sees the area shown.").font(.small).foregroundStyle(Ink.soft)
             }
             .padding(28)
         }
